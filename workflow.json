@@ -1,0 +1,129 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query / Schedule Trigger", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Stock Analysis Coordinator", "nodeCategory": "agent"},
+      {"id": "price_agent", "type": "Agent", "label": "Price & Technicals Agent", "nodeCategory": "agent"},
+      {"id": "news_agent", "type": "Agent", "label": "News & Events Agent", "nodeCategory": "agent"},
+      {"id": "analyst_agent", "type": "Agent", "label": "Analyst Ratings Agent", "nodeCategory": "agent"},
+      {"id": "email_agent", "type": "Agent", "label": "Email Delivery Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Analysis Report", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "price_agent"},
+      {"source": "manager_agent", "target": "news_agent"},
+      {"source": "manager_agent", "target": "analyst_agent"},
+      {"source": "manager_agent", "target": "email_agent"},
+      {"source": "price_agent", "target": "output_node"},
+      {"source": "news_agent", "target": "output_node"},
+      {"source": "analyst_agent", "target": "output_node"},
+      {"source": "email_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "699464cf3eb572806095c125",
+      "name": "Price & Technicals Agent",
+      "description": "Fetches real-time price movements, volume data, and computes technical indicators (RSI, MACD, moving averages) for each portfolio stock",
+      "role": "financial data analyst specializing in stock price analysis and technical indicators",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "sub-agent",
+      "managed_by": "699464f261d07f7436733446",
+      "tools": [],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/price_technicals_agent_response.json"
+    },
+    {
+      "agent_id": "699464d0bb550b954ad54c2f",
+      "name": "News & Events Agent",
+      "description": "Searches for breaking news, earnings announcements, SEC filings, and corporate events affecting portfolio stocks",
+      "role": "financial news analyst specializing in market-moving events and corporate announcements",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "sub-agent",
+      "managed_by": "699464f261d07f7436733446",
+      "tools": [],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/news_events_agent_response.json"
+    },
+    {
+      "agent_id": "699464d066aba8e929328fa0",
+      "name": "Analyst Ratings Agent",
+      "description": "Retrieves latest analyst consensus, price targets, rating upgrades/downgrades, and institutional sentiment for each stock",
+      "role": "financial research analyst specializing in analyst consensus, institutional sentiment, and price target analysis",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "sub-agent",
+      "managed_by": "699464f261d07f7436733446",
+      "tools": [],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/analyst_ratings_agent_response.json"
+    },
+    {
+      "agent_id": "699464f261d07f7436733446",
+      "name": "Stock Analysis Coordinator",
+      "description": "Coordinates sub-agents to gather price data, news, and analyst ratings, then aggregates into a comprehensive morning portfolio briefing",
+      "role": "senior portfolio analyst and morning briefing coordinator",
+      "provider_id": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "manager",
+      "managed_agents": [
+        "699464cf3eb572806095c125",
+        "699464d0bb550b954ad54c2f",
+        "699464d066aba8e929328fa0"
+      ],
+      "tools": [],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/stock_analysis_coordinator_response.json"
+    },
+    {
+      "agent_id": "69946502bb550b954ad54c34",
+      "name": "Email Delivery Agent",
+      "description": "Sends the completed morning analysis report to the user's configured email address via Gmail",
+      "role": "email formatting and delivery specialist for financial reports",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "independent",
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"]
+        }
+      ],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/email_delivery_agent_response.json"
+    }
+  ],
+  "schedule": {
+    "schedule_id": "69946508399dfadeac378a4f",
+    "agent_id": "699464f261d07f7436733446",
+    "cron_expression": "0 7 * * *",
+    "timezone": "America/New_York",
+    "message": "Generate the morning stock analysis report for the configured portfolio. Analyze all portfolio stocks for price movements, technical indicators, news, and analyst ratings. Aggregate into a comprehensive briefing.",
+    "next_run": "2026-02-18T07:00:00-05:00",
+    "is_active": true
+  }
+}

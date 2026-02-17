@@ -1,0 +1,37 @@
+{
+  "agent_ids": {
+    "price_technicals_agent": "699464cf3eb572806095c125",
+    "news_events_agent": "699464d0bb550b954ad54c2f",
+    "analyst_ratings_agent": "699464d066aba8e929328fa0",
+    "stock_analysis_coordinator": "699464f261d07f7436733446",
+    "email_delivery_agent": "69946502bb550b954ad54c34"
+  },
+  "primary_agent_id": "699464f261d07f7436733446",
+  "manager_agent_id": "699464f261d07f7436733446",
+  "sub_agent_ids": [
+    "699464cf3eb572806095c125",
+    "699464d0bb550b954ad54c2f",
+    "699464d066aba8e929328fa0"
+  ],
+  "schedule_ids": {
+    "morning_briefing": "69946508399dfadeac378a4f"
+  },
+  "schedules": {
+    "morning_briefing": {
+      "schedule_id": "69946508399dfadeac378a4f",
+      "agent_id": "699464f261d07f7436733446",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "is_active": true,
+      "next_run": "2026-02-18T07:00:00-05:00"
+    }
+  },
+  "tools": {
+    "email_delivery_agent": ["GMAIL_SEND_EMAIL"]
+  },
+  "providers": {
+    "perplexity": ["699464cf3eb572806095c125", "699464d0bb550b954ad54c2f", "699464d066aba8e929328fa0"],
+    "anthropic": ["699464f261d07f7436733446"],
+    "openai": ["69946502bb550b954ad54c34"]
+  }
+}

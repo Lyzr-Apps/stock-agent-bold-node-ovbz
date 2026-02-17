@@ -1,0 +1,58 @@
+{
+  "agent_name": "Analyst Ratings Agent",
+  "agent_id": "699464d066aba8e929328fa0",
+  "description": "Retrieves latest analyst consensus, price targets, rating upgrades/downgrades, and institutional sentiment for each stock",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "stocks": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "consensus_rating": "string",
+        "avg_price_target": "string",
+        "price_target_low": "string",
+        "price_target_high": "string",
+        "num_analysts": "string",
+        "recent_changes": [
+          {
+            "firm": "string",
+            "previous_rating": "string",
+            "new_rating": "string",
+            "price_target": "string",
+            "date": "string"
+          }
+        ],
+        "institutional_ownership": "string",
+        "sentiment_summary": "string"
+      }
+    ],
+    "analysis_timestamp": "string"
+  },
+  "example_response": {
+    "stocks": [
+      {
+        "ticker": "sample string",
+        "company_name": "sample string",
+        "consensus_rating": "sample string",
+        "avg_price_target": "sample string",
+        "price_target_low": "sample string",
+        "price_target_high": "sample string",
+        "num_analysts": "sample string",
+        "recent_changes": [
+          {
+            "firm": "sample string",
+            "previous_rating": "sample string",
+            "new_rating": "sample string",
+            "price_target": "sample string",
+            "date": "sample string"
+          }
+        ],
+        "institutional_ownership": "sample string",
+        "sentiment_summary": "sample string"
+      }
+    ],
+    "analysis_timestamp": "sample string"
+  }
+}

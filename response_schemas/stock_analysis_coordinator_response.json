@@ -1,0 +1,94 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "699464f261d07f7436733446",
+  "description": "Coordinates sub-agents to gather price data, news, and analyst ratings, then aggregates into a comprehensive morning portfolio briefing",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_date": "string",
+    "report_time": "string",
+    "portfolio_overview": {
+      "total_stocks": "string",
+      "overall_sentiment": "string",
+      "top_gainer": "string",
+      "top_gainer_change": "string",
+      "top_loser": "string",
+      "top_loser_change": "string",
+      "summary": "string"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "string",
+        "daily_change": "string",
+        "daily_change_pct": "string",
+        "volume": "string",
+        "rsi": "string",
+        "macd": "string",
+        "ma_50": "string",
+        "ma_200": "string",
+        "technical_outlook": "string",
+        "top_news": "string",
+        "news_sentiment": "string",
+        "analyst_consensus": "string",
+        "price_target": "string",
+        "recent_rating_changes": "string",
+        "key_alerts": "string"
+      }
+    ],
+    "key_alerts": [
+      {
+        "type": "string",
+        "ticker": "string",
+        "message": "string",
+        "severity": "string"
+      }
+    ],
+    "market_context": "string"
+  },
+  "example_response": {
+    "report_date": "sample string",
+    "report_time": "sample string",
+    "portfolio_overview": {
+      "total_stocks": "sample string",
+      "overall_sentiment": "sample string",
+      "top_gainer": "sample string",
+      "top_gainer_change": "sample string",
+      "top_loser": "sample string",
+      "top_loser_change": "sample string",
+      "summary": "sample string"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "sample string",
+        "company_name": "sample string",
+        "current_price": "sample string",
+        "daily_change": "sample string",
+        "daily_change_pct": "sample string",
+        "volume": "sample string",
+        "rsi": "sample string",
+        "macd": "sample string",
+        "ma_50": "sample string",
+        "ma_200": "sample string",
+        "technical_outlook": "sample string",
+        "top_news": "sample string",
+        "news_sentiment": "sample string",
+        "analyst_consensus": "sample string",
+        "price_target": "sample string",
+        "recent_rating_changes": "sample string",
+        "key_alerts": "sample string"
+      }
+    ],
+    "key_alerts": [
+      {
+        "type": "sample string",
+        "ticker": "sample string",
+        "message": "sample string",
+        "severity": "sample string"
+      }
+    ],
+    "market_context": "sample string"
+  }
+}

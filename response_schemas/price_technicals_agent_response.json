@@ -1,0 +1,50 @@
+{
+  "agent_name": "Price & Technicals Agent",
+  "agent_id": "699464cf3eb572806095c125",
+  "description": "Fetches real-time price movements, volume data, and computes technical indicators (RSI, MACD, moving averages) for each portfolio stock",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "stocks": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "string",
+        "daily_change": "string",
+        "daily_change_pct": "string",
+        "volume": "string",
+        "high_52w": "string",
+        "low_52w": "string",
+        "rsi_14": "string",
+        "macd_signal": "string",
+        "ma_50": "string",
+        "ma_200": "string",
+        "technical_outlook": "string"
+      }
+    ],
+    "analysis_timestamp": "string",
+    "market_status": "string"
+  },
+  "example_response": {
+    "stocks": [
+      {
+        "ticker": "sample string",
+        "company_name": "sample string",
+        "current_price": "sample string",
+        "daily_change": "sample string",
+        "daily_change_pct": "sample string",
+        "volume": "sample string",
+        "high_52w": "sample string",
+        "low_52w": "sample string",
+        "rsi_14": "sample string",
+        "macd_signal": "sample string",
+        "ma_50": "sample string",
+        "ma_200": "sample string",
+        "technical_outlook": "sample string"
+      }
+    ],
+    "analysis_timestamp": "sample string",
+    "market_status": "sample string"
+  }
+}
